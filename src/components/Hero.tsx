@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import LazyVideo from './LazyVideo'
 
 const HERO_VIDEO = '/videos/hero.mp4'
@@ -18,6 +18,14 @@ const fadeUp = {
 export default function Hero() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 160])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0])
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -25,7 +33,7 @@ export default function Hero() {
   }
 
   return (
-    <section id="top" className="relative h-screen w-full overflow-hidden">
+    <section ref={sectionRef} id="top" className="relative h-screen w-full overflow-hidden">
       {/* Fallback gradient behind video */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_bottom,rgba(255,255,255,0.14),transparent_60%)]" />
 
@@ -38,8 +46,11 @@ export default function Hero() {
       {/* Bottom gradient overlay */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-background to-transparent" />
 
-      {/* Content */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-end px-8 pb-10 text-center md:pb-20">
+      {/* Content (parallax drift on scroll) */}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 flex h-full flex-col items-center justify-end px-8 pb-10 text-center md:pb-20"
+      >
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -120,7 +131,33 @@ export default function Hero() {
             </form>
           )}
         </motion.div>
-      </div>
+      </motion.div>
+
+      {/* Scroll cue */}
+      <motion.button
+        type="button"
+        onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.1, duration: 0.8 }}
+        aria-label="Scroll to explore"
+        className="absolute bottom-5 right-6 z-10 hidden flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground md:flex"
+      >
+        <span className="text-[10px] font-medium uppercase tracking-[0.25em]">
+          Scroll
+        </span>
+        {/* Hand-drawn mouse glyph — no icon dependency */}
+        <svg width="20" height="32" viewBox="0 0 20 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="18" height="30" rx="9" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.5" />
+          <motion.circle
+            cx="10"
+            r="2.2"
+            fill="currentColor"
+            animate={{ cy: [7, 14, 7], opacity: [0.9, 0.25, 0.9] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </svg>
+      </motion.button>
     </section>
   )
 }

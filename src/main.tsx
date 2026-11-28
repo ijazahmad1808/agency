@@ -8,6 +8,10 @@ import '@fontsource/barlow/600.css'
 import '@fontsource/instrument-serif/400-italic.css'
 import './index.css'
 
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual'
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">

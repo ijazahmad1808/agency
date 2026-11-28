@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { PROJECTS } from '../data/projects'
@@ -5,6 +6,17 @@ import Reveal from '../components/Reveal'
 import LazyVideo from '../components/LazyVideo'
 import CTA from '../components/CTA'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useJsonLd } from '../hooks/useJsonLd'
+import { recordRecent } from '../lib/recent'
+
+const OG_IMAGES: Record<string, string> = {
+  'nova-finance': '/images/work-1-cover.jpg',
+  'pulse-health': '/images/work-2-cover.jpg',
+  'drift-studios': '/images/work-3-cover.jpg',
+  'arc-commerce': '/images/work-4-cover.jpg',
+  'lumen-ai': '/images/showcase-poster.jpg',
+  'orbit-labs': '/images/showcase-poster.jpg',
+}
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>()
@@ -13,7 +25,26 @@ export default function ProjectDetail() {
   const index = project ? PROJECTS.indexOf(project) : -1
   const next = project ? PROJECTS[(index + 1) % PROJECTS.length] : null
 
-  usePageTitle(project?.title ?? 'Not found', project?.description)
+  usePageTitle(project?.title ?? 'Not found', project?.description, {
+    image: project ? OG_IMAGES[project.slug] : undefined,
+  })
+
+  useJsonLd(
+    project
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          description: project.description,
+          creator: { '@type': 'Organization', name: 'VIRALMEDIA' },
+          yearCreated: project.year,
+        }
+      : { '@context': 'https://schema.org', '@type': 'WebPage' },
+  )
+
+  useEffect(() => {
+    if (project) recordRecent({ type: 'work', slug: project.slug, title: project.title })
+  }, [project])
 
   if (!project) return <Navigate to="/work" replace />
 

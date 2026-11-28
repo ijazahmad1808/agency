@@ -1,9 +1,12 @@
+import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { POSTS } from '../data/posts'
 import Reveal from '../components/Reveal'
 import CTA from '../components/CTA'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useJsonLd } from '../hooks/useJsonLd'
+import { recordRecent } from '../lib/recent'
 
 export default function PostDetail() {
   const { slug } = useParams<{ slug: string }>()
@@ -12,7 +15,28 @@ export default function PostDetail() {
   const index = post ? POSTS.indexOf(post) : -1
   const next = post ? POSTS[(index + 1) % POSTS.length] : null
 
-  usePageTitle(post?.title ?? 'Not found', post?.excerpt)
+  usePageTitle(post?.title ?? 'Not found', post?.excerpt, {
+    image: post ? post.cover : undefined,
+  })
+
+  useJsonLd(
+    post
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: new Date(post.date).toISOString().slice(0, 10),
+          author: { '@type': 'Organization', name: 'VIRALMEDIA' },
+          publisher: { '@type': 'Organization', name: 'VIRALMEDIA' },
+          image: `https://agency-ijaz15.vercel.app${post.cover}`,
+        }
+      : { '@context': 'https://schema.org', '@type': 'WebPage' },
+  )
+
+  useEffect(() => {
+    if (post) recordRecent({ type: 'blog', slug: post.slug, title: post.title })
+  }, [post])
 
   if (!post) return <Navigate to="/blog" replace />
 

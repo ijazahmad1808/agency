@@ -22,10 +22,16 @@ export default function LazyVideo({
   const ref = useRef<HTMLVideoElement>(null)
   const [loaded, setLoaded] = useState(false)
   const [ready, setReady] = useState(false)
+  const [reducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   useEffect(() => {
     const video = ref.current
-    if (!video) return
+    if (!video || reducedMotion) return
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,7 +51,13 @@ export default function LazyVideo({
 
     observer.observe(video)
     return () => observer.disconnect()
-  }, [src, loaded, autoPlayInView])
+  }, [src, loaded, autoPlayInView, reducedMotion])
+
+  if (reducedMotion) {
+    return poster ? (
+      <img src={poster} alt="" className={className} decoding="async" />
+    ) : null
+  }
 
   return (
     <video
