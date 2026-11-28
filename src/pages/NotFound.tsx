@@ -1,9 +1,17 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
+import { getRecent, recentHref, type RecentItem } from '../lib/recent'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 export default function NotFound() {
   usePageTitle('Page not found')
+  const [recent, setRecent] = useState<RecentItem[]>([])
+
+  useEffect(() => {
+    setRecent(getRecent().slice(0, 3))
+  }, [])
 
   return (
     <section className="flex min-h-screen flex-col items-center justify-center bg-background px-8 text-center">
@@ -44,6 +52,40 @@ export default function NotFound() {
           Back to home
         </Link>
       </motion.div>
+
+      {recent.length > 0 && (
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
+          className="mt-14 w-full max-w-md"
+        >
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+            Maybe you were looking for
+          </p>
+          <ul className="mt-4 space-y-2">
+            {recent.map((item) => (
+              <li key={`${item.type}-${item.slug}`}>
+                <Link
+                  to={recentHref(item)}
+                  className="group liquid-glass flex items-center justify-between rounded-xl px-5 py-3 text-left text-sm text-foreground transition-colors hover:bg-white/5"
+                >
+                  <span>
+                    <span className="mr-2 text-xs uppercase text-muted-foreground">
+                      {item.type === 'work' ? 'Work' : 'Blog'}
+                    </span>
+                    {item.title}
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      )}
     </section>
   )
 }

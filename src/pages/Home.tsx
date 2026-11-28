@@ -1,6 +1,7 @@
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Work from '../components/Work'
+import LogoMarquee from '../components/LogoMarquee'
 import Testimonials from '../components/Testimonials'
 import VideoShowcase from '../components/VideoShowcase'
 import CTA from '../components/CTA'
@@ -16,6 +17,7 @@ export default function Home() {
     <>
       <Hero />
       <About />
+      <LogoMarquee />
       <Work />
       <VideoShowcase />
       <Testimonials />

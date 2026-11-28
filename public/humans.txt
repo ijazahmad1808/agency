@@ -1,0 +1,11 @@
+/* TEAM */
+VIRALMEDIA — an AI-powered web design agency.
+React 19 · Vite · Tailwind CSS · Framer Motion · self-hosted everything.
+
+/* GUIDE */
+The liquid-glass system lives in src/index.css.
+Content lives in src/data/. Pages never hard-code copy.
+
+/* SITE */
+Last updated: 2026-11. Made with care and entirely without stock icons.
+https://agency-ijaz15.vercel.app

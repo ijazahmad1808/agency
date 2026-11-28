@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useRef, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import type { Project } from '../data/projects'
@@ -10,6 +10,17 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = memo(function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+  const glowRef = useRef<HTMLDivElement>(null)
+
+  // Cursor-follow glow: writes CSS vars directly, no re-renders
+  const onMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const el = glowRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+    el.style.setProperty('--my', `${e.clientY - rect.top}px`)
+  }
+
   return (
     <motion.article
       initial={{ y: 40, opacity: 0 }}
@@ -22,7 +33,20 @@ const ProjectCard = memo(function ProjectCard({ project, index = 0 }: ProjectCar
         className="group block"
         aria-label={`View ${project.title} case study`}
       >
-        <div className="liquid-glass aspect-[4/3] overflow-hidden rounded-2xl">
+        <div
+          ref={glowRef}
+          onMouseMove={onMouseMove}
+          className="liquid-glass aspect-[4/3] overflow-hidden rounded-2xl"
+        >
+          {/* Radial glare following the pointer */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            style={{
+              background:
+                'radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.22), transparent 65%)',
+            }}
+          />
           {project.media.type === 'video' ? (
             <LazyVideo
               src={project.media.src}

@@ -101,6 +101,13 @@ export default function Footer() {
             </Link>
           </div>
         </div>
+
+        {/* Oversized wordmark, cropped by the footer edge */}
+        <div aria-hidden="true" className="pointer-events-none mt-14 select-none overflow-hidden">
+          <p className="-mb-[0.19em] whitespace-nowrap text-center font-body text-[20.5vw] font-semibold leading-none tracking-[-0.06em] text-white/[0.05] lg:text-[17vw]">
+            VIRALMEDIA
+          </p>
+        </div>
       </div>
     </footer>
   )

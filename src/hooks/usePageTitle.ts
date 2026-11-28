@@ -32,12 +32,20 @@ function upsertCanonical(href: string) {
   link.href = href
 }
 
+const DEFAULT_OG_IMAGE = '/og-image.jpg'
+
 /**
  * Keeps document title, meta description, canonical URL and social-share
  * tags in sync with the current route (client-side; static OG tags in
- * index.html cover non-JS scrapers).
+ * index.html cover non-JS scrapers). Pass `image` for per-page share art.
  */
-export function usePageTitle(title: string, description?: string) {
+export function usePageTitle(
+  title: string,
+  description?: string,
+  options?: { image?: string },
+) {
+  const image = options?.image
+
   useEffect(() => {
     const fullTitle = title
       ? `${title} — ${SITE}`
@@ -46,15 +54,18 @@ export function usePageTitle(title: string, description?: string) {
       description ??
       'AI-powered websites crafted for beauty, speed, and lasting performance.'
     const canonical = SITE_URL + window.location.pathname
+    const imageUrl = SITE_URL + (image ?? DEFAULT_OG_IMAGE)
 
     document.title = fullTitle
 
     upsertName('description', desc)
     upsertName('twitter:title', fullTitle)
     upsertName('twitter:description', desc)
+    upsertName('twitter:image', imageUrl)
     upsertProperty('og:title', fullTitle)
     upsertProperty('og:description', desc)
     upsertProperty('og:url', canonical)
+    upsertProperty('og:image', imageUrl)
     upsertCanonical(canonical)
-  }, [title, description])
+  }, [title, description, image])
 }

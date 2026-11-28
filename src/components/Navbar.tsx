@@ -11,6 +11,19 @@ const LINKS = [
   { label: 'Contact', to: '/contact' },
 ]
 
+// Warm the lazy chunks on hover/focus so navigation feels instant
+const PREFETCH: Record<string, () => Promise<unknown>> = {
+  '/work': () => import('../pages/Work'),
+  '/services': () => import('../pages/Services'),
+  '/about': () => import('../pages/About'),
+  '/blog': () => import('../pages/Blog'),
+  '/contact': () => import('../pages/Contact'),
+}
+
+const prefetch = (to: string) => {
+  PREFETCH[to]?.()
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -61,6 +74,8 @@ export default function Navbar() {
           <NavLink
             key={link.to}
             to={link.to}
+            onMouseEnter={() => prefetch(link.to)}
+            onFocus={() => prefetch(link.to)}
             className={({ isActive }) =>
               `rounded-sm px-4 py-2 text-sm font-medium transition-colors ${
                 isActive
@@ -112,6 +127,8 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 onClick={() => setOpen(false)}
+                onMouseEnter={() => prefetch(link.to)}
+                onFocus={() => prefetch(link.to)}
                 className={({ isActive }) =>
                   `rounded-xl px-4 py-3 text-sm font-medium ${
                     isActive ? 'bg-white/10 text-foreground' : 'text-foreground'
