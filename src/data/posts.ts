@@ -18,7 +18,7 @@ export const POSTS: Post[] = [
     date: 'Nov 18, 2026',
     readTime: '6 min read',
     tag: 'Strategy',
-    cover: '/images/work-1.gif',
+    cover: '/images/work-1-cover.jpg',
     body: [
       'The first thing most people get wrong about AI web design is thinking it\'s about speed. Speed is the side effect. The real advantage is iteration: we can explore a hundred directions in the time a traditional studio sketches three.',
       'But a hundred directions is only useful if you know which one wins. That\'s why every AI-generated variant we ship goes through the same gauntlet — heatmaps, session replays, and real conversion data from sites like Nova Finance and Pulse Health.',
@@ -34,7 +34,7 @@ export const POSTS: Post[] = [
     date: 'Oct 30, 2026',
     readTime: '4 min read',
     tag: 'Design',
-    cover: '/images/work-2.gif',
+    cover: '/images/work-2-cover.jpg',
     body: [
       'Liquid glass started as an experiment: what if a border could behave like light hitting the edge of real glass? The answer turned out to be a gradient mask — bright at the top and bottom edges, transparent through the middle.',
       'Paired with a subtle luminosity blend and a 4px backdrop blur, the effect gives every surface a physical quality that flat design can\'t match. On dark interfaces it\'s especially powerful, because light has somewhere to go.',
@@ -50,7 +50,7 @@ export const POSTS: Post[] = [
     date: 'Oct 12, 2026',
     readTime: '5 min read',
     tag: 'Engineering',
-    cover: '/images/work-3.gif',
+    cover: '/images/work-3-cover.jpg',
     body: [
       'A visitor decides whether to trust your site in about 50 milliseconds — long before your hero animation finishes. Speed isn\'t polish; it\'s the first impression.',
       'Our budget is simple: under 1 second to first paint, under 2 seconds to fully interactive, on a mid-range phone over 4G. Every project starts with that budget and every asset has to justify itself against it.',

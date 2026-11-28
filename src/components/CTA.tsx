@@ -22,6 +22,7 @@ export default function CTA() {
 
       <LazyVideo
         src={CTA_VIDEO}
+        poster="/images/showcase-poster.jpg"
         className="absolute inset-0 h-full w-full object-cover"
       />
 

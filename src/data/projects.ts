@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
       { value: '0.8s', label: 'Median load time' },
       { value: '4.9/5', label: 'Client satisfaction' },
     ],
-    media: { type: 'image', src: '/images/work-1.gif' },
+    media: { type: 'video', src: '/images/work-1.mp4' },
   },
   {
     slug: 'pulse-health',
@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
       { value: '98', label: 'Lighthouse performance' },
       { value: '−41%', label: 'Bounce rate' },
     ],
-    media: { type: 'image', src: '/images/work-2.gif' },
+    media: { type: 'video', src: '/images/work-2.mp4' },
   },
   {
     slug: 'drift-studios',
@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
       { value: '6s → 0.9s', label: 'Load time' },
       { value: '+68%', label: 'Organic traffic' },
     ],
-    media: { type: 'image', src: '/images/work-3.gif' },
+    media: { type: 'video', src: '/images/work-3.mp4' },
   },
   {
     slug: 'arc-commerce',
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
       { value: '1.4×', label: 'Repeat purchase rate' },
       { value: '12', label: 'Design awards shortlisted' },
     ],
-    media: { type: 'image', src: '/images/work-4.gif' },
+    media: { type: 'video', src: '/images/work-4.mp4' },
   },
   {
     slug: 'lumen-ai',
