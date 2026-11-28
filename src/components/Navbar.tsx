@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
@@ -13,6 +13,20 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   return (
     <motion.header
@@ -23,9 +37,10 @@ export default function Navbar() {
     >
       <Link
         to="/"
-        className="font-body text-xl font-semibold tracking-tight text-foreground"
+        className="flex items-center gap-2.5 font-body text-xl font-semibold tracking-tight text-foreground"
         onClick={() => setOpen(false)}
       >
+        <img src="/logo.svg" alt="" width={22} height={22} aria-hidden="true" />
         VIRALMEDIA
       </Link>
 
@@ -63,7 +78,8 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
           className="liquid-glass-strong rounded-full p-2.5 text-foreground md:hidden"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
