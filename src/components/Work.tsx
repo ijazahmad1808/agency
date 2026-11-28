@@ -5,22 +5,22 @@ const PROJECTS = [
   {
     title: 'Nova Finance',
     category: 'Brand & Web Design',
-    image: 'https://motionsites.ai/assets/hero-grow-ai-preview-BlQ8tAQ-.gif',
+    image: '/images/work-1.gif',
   },
   {
     title: 'Pulse Health',
     category: 'AI Web Development',
-    image: 'https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif',
+    image: '/images/work-2.gif',
   },
   {
     title: 'Drift Studios',
     category: 'Website Optimization',
-    image: 'https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif',
+    image: '/images/work-3.gif',
   },
   {
     title: 'Arc Commerce',
     category: 'Brand & Development',
-    image: 'https://motionsites.ai/assets/hero-neuralyn-preview-Br4FRDQA.gif',
+    image: '/images/work-4.gif',
   },
 ]
 

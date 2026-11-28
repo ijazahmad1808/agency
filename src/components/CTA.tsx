@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import Hls from 'hls.js'
 
-const STREAM_URL =
-  'https://stream.mux.com/4IMYGcL01xjs7ek5ANO17JC4VQVUTsojZlnw4fXzwSxc.m3u8'
+const CTA_VIDEO = '/videos/showcase.mp4'
 
 const fadeUp = {
   hidden: { y: 30, opacity: 0 },
@@ -15,28 +13,7 @@ const fadeUp = {
 }
 
 export default function CTA() {
-  const videoRef = useRef<HTMLVideoElement>(null)
   const [videoReady, setVideoReady] = useState(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    let hls: Hls | null = null
-
-    if (Hls.isSupported()) {
-      hls = new Hls()
-      hls.loadSource(STREAM_URL)
-      hls.attachMedia(video)
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      // Safari native HLS fallback
-      video.src = STREAM_URL
-    }
-
-    return () => {
-      hls?.destroy()
-    }
-  }, [])
 
   return (
     <section
@@ -46,10 +23,10 @@ export default function CTA() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12),transparent_60%)]" />
 
       <video
-        ref={videoRef}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
           videoReady ? 'opacity-100' : 'opacity-0'
         }`}
+        src={CTA_VIDEO}
         autoPlay
         loop
         muted

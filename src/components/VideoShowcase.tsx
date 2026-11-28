@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
-const SHOWCASE_VIDEO =
-  'https://media.cleanshot.cloud/media/21620/nKosRonaEKSufJVJ4VtouFhOPkqgJ3dPoQ8ZP52S.mp4'
+const SHOWCASE_VIDEO = '/videos/showcase.mp4'
 
 export default function VideoShowcase() {
   const [videoReady, setVideoReady] = useState(false)

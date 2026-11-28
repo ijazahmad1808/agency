@@ -1,14 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
-const HERO_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260326_073936_8dd07fdb-4f6b-4220-a3f0-9dedfaab0c88.mp4'
+const HERO_VIDEO = '/videos/hero.mp4'
 
-const AVATARS = [
-  'https://i.pravatar.cc/64?img=12',
-  'https://i.pravatar.cc/64?img=32',
-  'https://i.pravatar.cc/64?img=45',
-]
+const AVATARS = ['/avatars/avatar-1.svg', '/avatars/avatar-2.svg', '/avatars/avatar-3.svg']
 
 const fadeUp = {
   hidden: { y: 30, opacity: 0 },
