@@ -11,8 +11,10 @@ in the MotionSites.ai repo.
 
 - **Stack:** React 19 + Vite 6 + TypeScript + Tailwind CSS 3 + Framer Motion + react-router-dom 7
 - **Fonts (self-hosted via @fontsource):** Barlow (body/UI) + Instrument Serif (italic accents)
-- **All assets self-hosted** — videos, GIFs and avatars are local files served
-  from `public/`; there are zero external asset requests.
+- **All assets self-hosted & optimized** — videos re-encoded
+  (hero 19MB → 1.1MB), animated GIFs replaced with H.264 MP4s
+  (21MB → ~2.8MB), poster frames for every video, blog covers as JPEG.
+  Zero external asset requests; `public/` is ~4.5MB total.
 - **Signature effect:** `.liquid-glass` / `.liquid-glass-strong` glassmorphism
   with gradient-border mask (see `src/index.css`)
 

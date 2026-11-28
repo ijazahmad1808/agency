@@ -9,6 +9,7 @@ export default function VideoShowcase() {
 
       <LazyVideo
         src={SHOWCASE_VIDEO}
+        poster="/images/showcase-poster.jpg"
         className="absolute inset-0 h-full w-full object-cover"
       />
 

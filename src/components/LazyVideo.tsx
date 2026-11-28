@@ -5,6 +5,8 @@ interface LazyVideoProps {
   className?: string
   /** Play/pause automatically based on viewport visibility (default true) */
   autoPlayInView?: boolean
+  /** Optional poster image shown while the video loads */
+  poster?: string
 }
 
 /**
@@ -15,6 +17,7 @@ export default function LazyVideo({
   src,
   className,
   autoPlayInView = true,
+  poster,
 }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [loaded, setLoaded] = useState(false)
@@ -54,6 +57,7 @@ export default function LazyVideo({
       muted
       playsInline
       preload="none"
+      poster={poster}
       onCanPlay={() => setReady(true)}
     />
   )

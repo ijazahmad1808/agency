@@ -31,6 +31,7 @@ export default function Hero() {
 
       <LazyVideo
         src={HERO_VIDEO}
+        poster="/images/hero-poster.jpg"
         className="absolute inset-0 h-full w-full object-cover object-bottom -translate-y-[100px] md:translate-y-0"
       />
 
