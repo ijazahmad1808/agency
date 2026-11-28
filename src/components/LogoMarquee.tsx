@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-
 /**
  * Selected-clients wordmark marquee.
  * Pure typography — each client gets its own treatment, grayscale,
@@ -27,7 +25,7 @@ export default function LogoMarquee() {
       </p>
 
       <div
-        className="relative"
+        className="marquee relative"
         style={{
           maskImage:
             'linear-gradient(90deg, transparent, black 12%, black 88%, transparent)',
@@ -35,11 +33,7 @@ export default function LogoMarquee() {
             'linear-gradient(90deg, transparent, black 12%, black 88%, transparent)',
         }}
       >
-        <motion.div
-          className="flex w-max items-center gap-20 pr-20"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 36, ease: 'linear', repeat: Infinity }}
-        >
+        <div className="marquee-track flex w-max items-center gap-20 pr-20">
           {doubled.map((client, i) => (
             <span
               key={`${client.name}-${i}`}
@@ -49,7 +43,7 @@ export default function LogoMarquee() {
               {client.name}
             </span>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )
