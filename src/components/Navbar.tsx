@@ -13,11 +13,19 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
     setOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -33,7 +41,11 @@ export default function Navbar() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6"
+      className={`fixed left-0 right-0 top-0 z-50 flex items-center justify-between border-b px-8 transition-all duration-500 ease-out ${
+        scrolled
+          ? 'border-white/10 bg-black/55 py-3 backdrop-blur-xl backdrop-saturate-150'
+          : 'border-transparent bg-transparent py-6'
+      }`}
     >
       <Link
         to="/"
