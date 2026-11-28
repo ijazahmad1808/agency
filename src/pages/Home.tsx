@@ -1,6 +1,7 @@
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Work from '../components/Work'
+import Testimonials from '../components/Testimonials'
 import VideoShowcase from '../components/VideoShowcase'
 import CTA from '../components/CTA'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <About />
       <Work />
+      <Testimonials />
       <VideoShowcase />
       <CTA />
     </>
