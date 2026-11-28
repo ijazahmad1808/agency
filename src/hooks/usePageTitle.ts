@@ -48,8 +48,8 @@ export function usePageTitle(
 
   useEffect(() => {
     const fullTitle = title
-      ? `${title} — ${SITE}`
-      : `${SITE} — AI-Powered Web Design Agency`
+      ? `${title} - ${SITE}`
+      : `${SITE} - AI-Powered Web Design Agency`
     const desc =
       description ??
       'AI-powered websites crafted for beauty, speed, and lasting performance.'
