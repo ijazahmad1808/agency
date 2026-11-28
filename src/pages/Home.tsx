@@ -17,8 +17,8 @@ export default function Home() {
       <Hero />
       <About />
       <Work />
-      <Testimonials />
       <VideoShowcase />
+      <Testimonials />
       <CTA />
     </>
   )
