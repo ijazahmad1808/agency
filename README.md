@@ -30,6 +30,8 @@ in the MotionSites.ai repo.
 | `/blog` | Blog — filterable article index |
 | `/blog/:slug` | Article detail |
 | `/contact` | Contact — validated project enquiry form |
+| `/privacy` | Privacy Policy |
+| `/terms` | Terms of Service |
 | `*` | 404 page |
 
 ### Engineering practices
@@ -45,6 +47,18 @@ in the MotionSites.ai repo.
   `prefers-reduced-motion`-friendly (all animations are one-shot on view).
 - **Data-driven** — all content lives in `src/data/` (`projects.ts`, `posts.ts`,
   `services.ts`); pages render from data, never hard-coded markup.
+- **SEO & social** — static Open Graph/Twitter tags + JSON-LD, per-route
+  canonical/description/OG sync via `usePageTitle`, `robots.txt`, `sitemap.xml`,
+  OG share image (`public/og-image.jpg`, 1200×630).
+- **Brand assets** — SVG favicon + ICO + touch icons + PWA manifest
+  (`scripts/generate_assets.py` regenerates them).
+- **Security & caching** — `vercel.json` sets `X-Content-Type-Options`,
+  `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`; immutable caching
+  for hashed assets.
+- **Accessibility** — skip-to-content link, `prefers-reduced-motion` honored
+  via `MotionConfig`, keyboard-dismissable mobile menu with `aria-expanded`.
+- **Bundle hygiene** — vendor code-split via `manualChunks`
+  (react/router, framer-motion, lucide).
 
 ### Run locally
 

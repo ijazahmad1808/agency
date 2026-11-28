@@ -19,15 +19,13 @@ const COLUMNS: { heading: string; links: { label: string; to: string }[] }[] = [
       { label: 'Contact', to: '/contact' },
     ],
   },
-  {
-    heading: 'Connect',
-    links: [
-      { label: 'Twitter', to: '/' },
-      { label: 'LinkedIn', to: '/' },
-      { label: 'Instagram', to: '/' },
-      { label: 'Dribbble', to: '/' },
-    ],
-  },
+]
+
+const SOCIALS: { label: string; href: string }[] = [
+  { label: 'Twitter / X', href: 'https://x.com/viralmedia' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/viralmedia' },
+  { label: 'Instagram', href: 'https://www.instagram.com/viralmedia' },
+  { label: 'Dribbble', href: 'https://dribbble.com/viralmedia' },
 ]
 
 const linkClass =
@@ -41,8 +39,9 @@ export default function Footer() {
           <div>
             <Link
               to="/"
-              className="font-body text-xl font-semibold tracking-tight text-foreground"
+              className="flex items-center gap-2.5 font-body text-xl font-semibold tracking-tight text-foreground"
             >
+              <img src="/logo.svg" alt="" width={22} height={22} aria-hidden="true" />
               VIRALMEDIA
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
@@ -67,6 +66,26 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          <div>
+            <h4 className="mb-4 font-body text-sm font-semibold text-foreground">
+              Connect
+            </h4>
+            <ul className="space-y-3">
+              {SOCIALS.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={linkClass}
+                  >
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
@@ -74,10 +93,10 @@ export default function Footer() {
             © 2026 VIRALMEDIA. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <Link to="/" className={linkClass}>
+            <Link to="/privacy" className={linkClass}>
               Privacy
             </Link>
-            <Link to="/" className={linkClass}>
+            <Link to="/terms" className={linkClass}>
               Terms
             </Link>
           </div>
