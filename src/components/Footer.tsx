@@ -28,33 +28,39 @@ const SOCIALS: { label: string; href: string }[] = [
   { label: 'Dribbble', href: 'https://dribbble.com/viralmedia' },
 ]
 
+const headingClass =
+  'mb-4 text-[10px] font-semibold uppercase tracking-[0.35em] text-muted-foreground'
 const linkClass =
-  'text-sm text-muted-foreground transition-colors hover:text-foreground'
+  'text-sm text-foreground/75 transition-colors duration-200 hover:text-foreground'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-background px-8 py-16">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-12 md:grid-cols-4">
-          <div>
+    <footer className="relative border-t border-white/5 bg-[radial-gradient(ellipse_at_bottom_center,rgba(255,255,255,0.045),transparent_65%)]">
+      <div className="mx-auto max-w-6xl px-8 pb-10 pt-16 md:pt-20">
+        {/* Top: brand + link columns */}
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
             <Link
               to="/"
-              className="flex items-center gap-2.5 font-body text-xl font-semibold tracking-tight text-foreground"
+              className="flex items-center gap-2.5 font-body text-lg font-semibold tracking-tight text-foreground"
             >
-              <img src="/logo.svg" alt="" width={22} height={22} aria-hidden="true" />
+              <img src="/logo.svg" alt="" width={20} height={20} aria-hidden="true" />
               VIRALMEDIA
             </Link>
-            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              AI-powered web design agency crafting digital experiences that
-              convert.
+            <p className="mt-4 max-w-[26ch] text-sm leading-relaxed text-muted-foreground">
+              AI-powered websites crafted for beauty, speed, and conversion.
             </p>
+            <a
+              href="mailto:hello@viralmedia.agency"
+              className="mt-5 inline-block border-b border-white/15 pb-0.5 text-sm text-foreground transition-colors hover:border-foreground"
+            >
+              hello@viralmedia.agency
+            </a>
           </div>
 
           {COLUMNS.map((col) => (
-            <div key={col.heading}>
-              <h4 className="mb-4 font-body text-sm font-semibold text-foreground">
-                {col.heading}
-              </h4>
+            <div key={col.heading} className="md:col-span-2">
+              <h4 className={headingClass}>{col.heading}</h4>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
@@ -67,10 +73,8 @@ export default function Footer() {
             </div>
           ))}
 
-          <div>
-            <h4 className="mb-4 font-body text-sm font-semibold text-foreground">
-              Connect
-            </h4>
+          <div className="md:col-span-4">
+            <h4 className={headingClass}>Elsewhere</h4>
             <ul className="space-y-3">
               {SOCIALS.map((social) => (
                 <li key={social.label}>
@@ -78,9 +82,12 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className={linkClass}
+                    className={`${linkClass} inline-flex items-baseline gap-1.5`}
                   >
                     {social.label}
+                    <span aria-hidden="true" className="text-xs text-muted-foreground">
+                      ↗
+                    </span>
                   </a>
                 </li>
               ))}
@@ -88,28 +95,25 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-          <p className="text-sm text-muted-foreground">
+        {/* Bottom bar */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-7 sm:flex-row">
+          <p className="text-xs text-muted-foreground">
             © 2026 VIRALMEDIA. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link to="/privacy" className={linkClass}>
+          <div className="flex items-center gap-6">
+            <Link to="/privacy" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
               Privacy
             </Link>
-            <Link to="/terms" className={linkClass}>
+            <Link to="/terms" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
               Terms
             </Link>
+            <a
+              href="mailto:hello@viralmedia.agency"
+              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              hello@viralmedia.agency
+            </a>
           </div>
-        </div>
-
-        {/* Oversized wordmark, cropped flush at the footer edge */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none mt-12 select-none overflow-hidden"
-        >
-          <p className="translate-y-[0.18em] whitespace-nowrap text-center font-body text-[21vw] font-semibold leading-[0.8] tracking-[-0.06em] text-white/[0.05] lg:text-[17.5vw]">
-            VIRALMEDIA
-          </p>
         </div>
       </div>
     </footer>
