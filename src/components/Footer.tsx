@@ -102,9 +102,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized wordmark, cropped by the footer edge */}
-        <div aria-hidden="true" className="pointer-events-none mt-14 select-none overflow-hidden">
-          <p className="-mb-[0.19em] whitespace-nowrap text-center font-body text-[20.5vw] font-semibold leading-none tracking-[-0.06em] text-white/[0.05] lg:text-[17vw]">
+        {/* Oversized wordmark, cropped flush at the footer edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-12 select-none overflow-hidden"
+        >
+          <p className="translate-y-[0.18em] whitespace-nowrap text-center font-body text-[21vw] font-semibold leading-[0.8] tracking-[-0.06em] text-white/[0.05] lg:text-[17.5vw]">
             VIRALMEDIA
           </p>
         </div>
