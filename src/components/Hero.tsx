@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import LazyVideo from './LazyVideo'
 
 const HERO_VIDEO = '/videos/hero.mp4'
 
@@ -17,7 +18,6 @@ const fadeUp = {
 export default function Hero() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
-  const [videoReady, setVideoReady] = useState(false)
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -29,16 +29,9 @@ export default function Hero() {
       {/* Fallback gradient behind video */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_bottom,rgba(255,255,255,0.14),transparent_60%)]" />
 
-      <video
-        className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-1000 ${
-          videoReady ? 'opacity-100' : 'opacity-0'
-        } -translate-y-[100px] md:translate-y-0`}
+      <LazyVideo
         src={HERO_VIDEO}
-        autoPlay
-        loop
-        muted
-        playsInline
-        onCanPlay={() => setVideoReady(true)}
+        className="absolute inset-0 h-full w-full object-cover object-bottom -translate-y-[100px] md:translate-y-0"
       />
 
       {/* Bottom gradient overlay */}

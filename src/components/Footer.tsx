@@ -1,15 +1,32 @@
-const COLUMNS: { heading: string; links: string[] }[] = [
+import { Link } from 'react-router-dom'
+
+const COLUMNS: { heading: string; links: { label: string; to: string }[] }[] = [
   {
     heading: 'Services',
-    links: ['Brand Design', 'AI Web Design', 'AI Web Development', 'Optimization'],
+    links: [
+      { label: 'Brand Design', to: '/services' },
+      { label: 'AI Web Design', to: '/services' },
+      { label: 'AI Web Development', to: '/services' },
+      { label: 'Optimization', to: '/services' },
+    ],
   },
   {
     heading: 'Company',
-    links: ['About', 'Work', 'Blog', 'Careers'],
+    links: [
+      { label: 'About', to: '/about' },
+      { label: 'Work', to: '/work' },
+      { label: 'Blog', to: '/blog' },
+      { label: 'Contact', to: '/contact' },
+    ],
   },
   {
     heading: 'Connect',
-    links: ['Twitter', 'LinkedIn', 'Instagram', 'Dribbble'],
+    links: [
+      { label: 'Twitter', to: '/' },
+      { label: 'LinkedIn', to: '/' },
+      { label: 'Instagram', to: '/' },
+      { label: 'Dribbble', to: '/' },
+    ],
   },
 ]
 
@@ -22,9 +39,12 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-4">
           <div>
-            <p className="font-body text-xl font-semibold tracking-tight text-foreground">
+            <Link
+              to="/"
+              className="font-body text-xl font-semibold tracking-tight text-foreground"
+            >
               VIRALMEDIA
-            </p>
+            </Link>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
               AI-powered web design agency crafting digital experiences that
               convert.
@@ -38,10 +58,10 @@ export default function Footer() {
               </h4>
               <ul className="space-y-3">
                 {col.links.map((link) => (
-                  <li key={link}>
-                    <a href="#top" className={linkClass}>
-                      {link}
-                    </a>
+                  <li key={link.label}>
+                    <Link to={link.to} className={linkClass}>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -54,12 +74,12 @@ export default function Footer() {
             © 2026 VIRALMEDIA. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#top" className={linkClass}>
+            <Link to="/" className={linkClass}>
               Privacy
-            </a>
-            <a href="#top" className={linkClass}>
+            </Link>
+            <Link to="/" className={linkClass}>
               Terms
-            </a>
+            </Link>
           </div>
         </div>
       </div>

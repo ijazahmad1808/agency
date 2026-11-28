@@ -1,24 +1,15 @@
-import { useState } from 'react'
+import LazyVideo from './LazyVideo'
 
 const SHOWCASE_VIDEO = '/videos/showcase.mp4'
 
 export default function VideoShowcase() {
-  const [videoReady, setVideoReady] = useState(false)
-
   return (
     <section className="relative z-0 -mt-[325px] h-[650px] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.10),transparent_60%)]" />
 
-      <video
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-          videoReady ? 'opacity-100' : 'opacity-0'
-        }`}
+      <LazyVideo
         src={SHOWCASE_VIDEO}
-        autoPlay
-        loop
-        muted
-        playsInline
-        onCanPlay={() => setVideoReady(true)}
+        className="absolute inset-0 h-full w-full object-cover"
       />
 
       {/* Top & bottom gradient fades */}

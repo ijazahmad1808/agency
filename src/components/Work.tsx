@@ -1,78 +1,12 @@
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-
-const PROJECTS = [
-  {
-    title: 'Nova Finance',
-    category: 'Brand & Web Design',
-    image: '/images/work-1.gif',
-  },
-  {
-    title: 'Pulse Health',
-    category: 'AI Web Development',
-    image: '/images/work-2.gif',
-  },
-  {
-    title: 'Drift Studios',
-    category: 'Website Optimization',
-    image: '/images/work-3.gif',
-  },
-  {
-    title: 'Arc Commerce',
-    category: 'Brand & Development',
-    image: '/images/work-4.gif',
-  },
-]
-
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: (typeof PROJECTS)[number]
-  index: number
-}) {
-  const [imgOk, setImgOk] = useState(true)
-
-  return (
-    <motion.article
-      initial={{ y: 40, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{
-        duration: 0.7,
-        delay: index * 0.1,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="group cursor-pointer"
-    >
-      <div className="liquid-glass aspect-[4/3] overflow-hidden rounded-2xl">
-        {imgOk ? (
-          <img
-            src={project.image}
-            alt={project.title}
-            loading="lazy"
-            onError={() => setImgOk(false)}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12),transparent_65%)]">
-            <span className="font-accent text-3xl italic text-foreground/80">
-              {project.title}
-            </span>
-          </div>
-        )}
-      </div>
-      <h3 className="mt-5 font-body text-xl font-medium text-foreground">
-        {project.title}
-      </h3>
-      <p className="mt-1 font-body text-sm text-muted-foreground">
-        {project.category}
-      </p>
-    </motion.article>
-  )
-}
+import { ArrowRight } from 'lucide-react'
+import { PROJECTS } from '../data/projects'
+import ProjectCard from './ProjectCard'
 
 export default function Work() {
+  const featured = PROJECTS.slice(0, 4)
+
   return (
     <section id="work" className="bg-background px-8 pb-16 pt-32">
       <div className="mx-auto max-w-6xl">
@@ -99,9 +33,24 @@ export default function Work() {
         </motion.p>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {PROJECTS.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+          {featured.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} index={i} />
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-block"
+          >
+            <Link
+              to="/work"
+              className="liquid-glass-strong inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-medium text-foreground"
+            >
+              View all work <ArrowRight size={16} />
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>
